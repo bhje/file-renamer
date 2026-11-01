@@ -175,9 +175,9 @@ def load_table(csv_data, img_data, tree, col_idx_new = 1):
                 row = csv_rows[i]
                 new_name = row[col_idx_new] if col_idx_new < len(row) else ""
             except IndexError:
-                new_name = "Something wrong with the csv data"
+                new_name = "Error: File number outside CSV rows"
         else:
-            new_name = "No csv data"
+            new_name = curr_name
 
         tree.insert("", "end", values=(file_num, curr_name, new_name))
 
