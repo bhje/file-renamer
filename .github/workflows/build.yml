@@ -1,0 +1,32 @@
+name: Build and Release App
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Retrieve the code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install pyinstaller and dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pyinstaller
+        pip install -r requirements.txt
+
+    - name: Bygg appen med PyInstaller
+      run: pyinstaller --onefile --windowed renamer.py
+
+    - name: Upload app to release
+      uses: softprops/action-gh-release@v2
+      with:
+        files: dist/renamer.exe
